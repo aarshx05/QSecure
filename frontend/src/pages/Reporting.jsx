@@ -54,7 +54,7 @@ export default function Reporting() {
     // Append the JWT token as a query parameter so the browser can natively view/download 
     // the file via a standard GET request without relying on fetch blobs.
     const token = useAuthStore.getState().accessToken;
-    const url = `http://localhost:5000/api/reports/${id}/download?jwt=${token}`;
+    const url = `/api/reports/${id}/download?jwt=${token}`;
     window.open(url, '_blank');
   };
 

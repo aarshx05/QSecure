@@ -20,7 +20,7 @@ if defined GROQ_API_KEY (
 ) else (
     echo  [AI]  No GROQ_API_KEY set.
     echo.
-    echo        To enable full AI features (free, ~30 seconds):
+    echo        To enable full AI features (free, ~30 seconds^):
     echo          1. Visit https://console.groq.com  -  create a free account
     echo          2. Generate an API key
     echo          3. In the app: Admin -^> API Settings -^> paste your key

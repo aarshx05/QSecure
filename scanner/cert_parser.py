@@ -215,7 +215,7 @@ def parse_certificate_from_pem(pem_data: bytes) -> Optional[CertificateInfo]:
             issuer_cn="PARSE_ERROR",
             chain_valid=False,
             quantum_risk=QuantumRiskLevel.HIGH,
-            notes=f"Certificate parse error: {exc}",  # type: ignore[call-arg]
+            notes=f"Certificate parse error: {exc}",
         )
 
 

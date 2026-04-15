@@ -43,7 +43,7 @@ export default function CBOM() {
   }
 
   const handleExport = () => {
-    window.location.href = `http://localhost:5000/api/cbom/export${scopeQuery}`;
+    window.location.href = `/api/cbom/export${scopeQuery}`;
   };
 
   const columns = [

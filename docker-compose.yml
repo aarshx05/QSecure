@@ -1,0 +1,58 @@
+# ─────────────────────────────────────────────────────────────
+#  Q-Secure  |  Docker Compose
+#  Usage:
+#    docker compose up --build        # start everything
+#    docker compose up --build -d     # start in background
+#    docker compose down              # stop & remove containers
+#    docker compose down -v           # also remove volumes (wipes DB)
+# ─────────────────────────────────────────────────────────────
+services:
+
+  # ── Flask API ───────────────────────────────────────────────
+  backend:
+    build:
+      context: .                        # root — needed to include scanner/
+      dockerfile: backend/Dockerfile
+    container_name: qsecure-api
+    restart: unless-stopped
+    environment:
+      - FLASK_ENV=production
+      - DATABASE_URL=sqlite:////app/instance/qsecure.db
+    volumes:
+      - db_data:/app/instance           # persist SQLite database
+      - reports_data:/app/reports_output # persist generated PDF reports
+    networks:
+      - qsecure-net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ── React + Nginx ───────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: qsecure-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"                         # http://localhost → app
+    depends_on:
+      backend:
+        condition: service_healthy      # wait until Flask is ready
+    networks:
+      - qsecure-net
+
+# ── Persistent Volumes ──────────────────────────────────────
+volumes:
+  db_data:
+    name: qsecure_db_data
+  reports_data:
+    name: qsecure_reports_data
+
+# ── Internal Network ────────────────────────────────────────
+networks:
+  qsecure-net:
+    driver: bridge

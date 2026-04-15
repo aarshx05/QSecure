@@ -22,11 +22,10 @@ The platform is split into a streamlined, high-performance architecture:
 
 ### Prerequisites
 
-*   Python 3.8+
-*   Node.js 18+ and npm
-*   A valid Groq API Key (Optional, but required for Enoki AI Insights)
+*   **Docker Desktop** (or Docker Engine + Docker Compose) installed and running.
+*   A valid Groq API Key (Optional, but required for Enoki AI Insights. Get one free at https://console.groq.com)
 
-### Quick Start
+### Quick Start (Docker)
 
 1.  Clone the repository:
     ```bash
@@ -34,20 +33,19 @@ The platform is split into a streamlined, high-performance architecture:
     cd QSecure
     ```
 
-2.  Launch the platform using the unified startup script. This single command boots the entire platform concurrently:
+2.  Launch the platform using Docker Compose:
     ```bash
-    ./start.bat
+    docker compose up --build
     ```
 
-The script will automatically spin up the Python backend server alongside the Vite frontend developer server in a single terminal. 
-*   **Web Dashboard**: Access via `http://localhost:5173`
-*   **API Server**: Running on `http://localhost:5000`
+The platform will build and start automatically. No environment configuration is required.
+*   **Web Dashboard**: Access via `http://localhost:8080`
 
 ### Initial Configuration
 
 1.  Navigate to the **Admin** dashboard.
-2.  Input your **Groq API Key** to unlock the Enoki AI analysis engine. 
-3.  If performing presentations, utilize the "Demo and Support" section to replay the guided onboarding tour.
+2.  If performing presentations, utilize the "Demo and Support" section to replay the guided onboarding tour.
+3.  Paste your **Groq API Key** directly into the **API Settings** within the Admin dashboard to unlock the Enoki AI analysis engine.
 
 ## Core Modules
 

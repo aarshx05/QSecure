@@ -1,0 +1,50 @@
+# Root-level .dockerignore
+# Controls what is sent to the Docker build context for backend/Dockerfile
+# (which uses the project root as context)
+
+# ── Version Control ──────────────────────────────────────────
+.git
+.gitignore
+
+# ── Python cache ─────────────────────────────────────────────
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# ── Python virtual envs ──────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Frontend (not needed for backend build) ──────────────────
+frontend/
+
+# ── Database / secrets / generated files ─────────────────────
+backend/instance/
+backend/reports_output/
+backend/ai_config.json
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.pdf
+*.csv
+*.log
+logs/
+
+# ── OS / editor ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── Docker files themselves ───────────────────────────────────
+docker-compose*.yml
+*.bat
+README.md

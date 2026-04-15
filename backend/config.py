@@ -27,7 +27,8 @@ class DevelopmentConfig(Config):
 
 class ProductionConfig(Config):
     DEBUG = False
-    SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL", "postgresql://qsecure:qsecure@db:5432/qsecure")
+    # Use standard environment variable, or base SQLite if not provided
+    SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL", Config.SQLALCHEMY_DATABASE_URI)
 
 config_map = {
     "development": DevelopmentConfig,

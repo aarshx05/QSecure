@@ -1,8 +1,12 @@
 import axios from 'axios';
 import useAuthStore from '../store/authStore';
 
+// In Docker: Nginx proxies /api → Flask (relative URL works perfectly).
+// In local dev without Docker: set VITE_API_URL=http://localhost:5000/api in frontend/.env.local
+const API_BASE = import.meta.env.VITE_API_URL ?? '/api';
+
 const client = axios.create({
-  baseURL: 'http://localhost:5000/api',
+  baseURL: API_BASE,
   timeout: 60000,
   headers: {
     'Content-Type': 'application/json'
@@ -40,7 +44,7 @@ client.interceptors.response.use(
       }
       
       try {
-        const res = await axios.post('http://localhost:5000/api/auth/refresh', {}, {
+        const res = await axios.post(`${API_BASE}/auth/refresh`, {}, {
           headers: { Authorization: `Bearer ${refreshToken}` }
         });
         const newToken = res.data.data.access_token;

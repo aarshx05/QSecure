@@ -157,6 +157,7 @@ class CertificateInfo:
     is_quantum_safe_cert: bool = False          # True if PQC key/sig algorithm
     quantum_risk: QuantumRiskLevel = QuantumRiskLevel.HIGH
     nist_standard: Optional[str] = None         # applicable FIPS standard
+    notes: str = ""
 
 
 # ---------------------------------------------------------------------------
@@ -602,6 +603,7 @@ class ScanResult:
                     "is_quantum_safe_cert": self.certificate.is_quantum_safe_cert,
                     "quantum_risk": self.certificate.quantum_risk.value,
                     "nist_standard": self.certificate.nist_standard,
+                    "notes": self.certificate.notes,
                 }
                 if self.certificate else None
             ),

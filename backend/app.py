@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))  # reach scann
 from flask import Flask, jsonify
 from config import config_map, Config
 from extensions import db, jwt, cors, limiter, bcrypt
+from models.user import User
 
 def create_app(env: str = None) -> Flask:
     env = env or os.environ.get("FLASK_ENV", "development")
@@ -66,9 +67,20 @@ def create_app(env: str = None) -> Flask:
     def health():
         return jsonify({"success": True, "data": {"status": "ok", "version": "3.0.0"}, "error": None})
 
-    # Create tables
+    # Create tables and seed default admin
     with app.app_context():
         db.create_all()
+        
+        # Seed default admin if missing
+        admin_email = "admin@qsecure.local"
+        if not User.query.filter_by(email=admin_email).first():
+            u = User(
+                email=admin_email,
+                password_hash=bcrypt.generate_password_hash("QSecure@2026").decode(),
+                role="admin"
+            )
+            db.session.add(u)
+            db.session.commit()
 
     return app
 
